@@ -20,6 +20,11 @@ source:
       - vcsgc_mtp_n2p2.patch
       - fix-cython.patch
       - matgl.patch
+      # Kokkos 5.2 nvcc_wrapper expands @*.rsp files without honouring the
+      # double quotes CMake puts around paths containing '-' (EXTRA-PAIR,
+      # ML-PACE, ...), so those objects get passed via -Xcompiler and the
+      # CUDA link of liblammps.so fails with "cannot specify '-o' with '-c'".
+      - nvcc_wrapper_rsp_quotes.patch
       # grace.patch adds the Kokkos-accelerated GRACE pair styles
       # (grace/{1,2,3}l/kk, grace/fs/kk) on top of the TensorFlow-free
       # GRACE support both variants share. On cuda_compiler_version ==
