@@ -138,6 +138,9 @@ requirements:
     - n2p2 =2.3.0  # [linux]
     - n2p2 * {{ mpi_prefix }}_*  # [linux]
     - libcublas  # [cuda_compiler_version not in ("None", "13.4")]
+    # liblammps.so links against fmod@GLIBC_2.38 from the build image, see
+    # https://github.com/conda-forge/lammps-feedstock/issues/275
+    - __glibc >=2.38  # [linux]
 
 test:
   imports:
